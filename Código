@@ -1,0 +1,72 @@
+#include <iostream>
+
+using namespace std;
+
+int main() {
+
+    float veloc_via;
+    float veloc_v;
+    float dif_vp_vv;
+    char motora[50];
+
+    cout << "\nSistema de Velocidade em Rodovia" << endl;
+
+    cout << "Digite o nome do Motorista: ";
+    cin >> motora;
+
+    cout << "Digite a Velocidade Permitida da Via: ";
+    cin >> veloc_via;
+
+    cout << "Digite a Velocidade do Veiculo: ";
+    cin >> veloc_v;
+
+    // diferença entre velocidade do veículo e permitida
+    dif_vp_vv = veloc_v - veloc_via;
+
+    cout << "\nDiferenca de velocidade: "
+         << dif_vp_vv << " km/h" << endl;
+
+    int categoria;
+
+    // velocidade dentro do limite
+    if (veloc_v <= veloc_via)
+    {
+        categoria = 0;
+    }
+    // até 10 km/h acima
+    else if (dif_vp_vv <= 10)
+    {
+        categoria = 1;
+    }
+    // entre 11 e 20 km/h acima
+    else if (dif_vp_vv <= 20)
+    {
+        categoria = 2;
+    }
+    // acima de 20 km/h
+    else
+    {
+        categoria = 3;
+    }
+
+    switch(categoria)
+    {
+        case 0:
+            cout << "DENTRO DO LIMITE" << endl;
+            break;
+
+        case 1:
+            cout << "MULTA LEVE" << endl;
+            break;
+
+        case 2:
+            cout << "MULTA GRAVE" << endl;
+            break;
+
+        case 3:
+            cout << "MULTA GRAVISSIMA" << endl;
+            break;
+    }
+
+    return 0;
+}
